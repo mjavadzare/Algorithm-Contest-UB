@@ -47,18 +47,18 @@ body {
 }
 
 .header-section .logo {
-  display: inline-block;
-  float: right;
-  padding-top: 6px;
-  padding-left: 50px;
-
+	display: inline-block;
+	float: right;
+	padding-top: 6px;
+	padding-left: 50px;
+	
 }
 
 .header-section .logo img {
-  -webkit-transition: all 0.4s ease 0s;
-  -o-transition: all 0.4s ease 0s;
-  transition: all 0.4s ease 0s;
-  width: 111px;
+	-webkit-transition: all 0.4s ease 0s;
+	-o-transition: all 0.4s ease 0s;
+	transition: all 0.4s ease 0s;
+	width: 111px;
 	height: 60px;
 }
 
@@ -916,10 +916,12 @@ body {
 	Responsive
 ==============================*/
 
+
 /* Desktop :768px. */
 @media only screen and (min-width: 1550px) {
   #testimonial-slide .owl-dots {
     left: -100px;
+    margin-top: 35px;
   }
 
   .test-overlay {
@@ -930,6 +932,7 @@ body {
 @media only screen and (min-width: 1280px) and (max-width: 1549px) {
   #testimonial-slide .owl-dots {
     left: -40px;
+    margin-top: 35px
   }
 
   .test-overlay {
@@ -940,6 +943,7 @@ body {
 @media only screen and (min-width: 992px) and (max-width: 1279px) {
   #testimonial-slide .owl-dots {
     left: -25px;
+    margin-top: 35px
   }
 }
 
@@ -954,6 +958,7 @@ body {
     transform-origin: right center;
     right: 50%;
     margin-right: -4px;
+    margin-top: 35px
   }
 }
 
@@ -974,6 +979,7 @@ body {
     transform-origin: right center;
     right: 50%;
     margin-right: -4px;
+    margin-top: 35px
   }
 
   .card-section {
@@ -1028,10 +1034,14 @@ body {
 
 /* Large Mobile :480px. */
 @media only screen and (max-width: 767px) {
-  .header-section .logo {
-    padding-top: 8px;
-    padding-bottom: 20px;
-  }
+	.header-section .logo {
+		padding-top: 6px;
+		padding-bottom: 20px;
+	}
+	.header-section .logo img {
+		margin-top: 0px;
+		margin-bottom: 30px;
+	  }
 
   .header-section .menu-list {
     display: none;
@@ -1075,6 +1085,7 @@ body {
   .owl-carousel .owl-nav .owl-prev,
   .owl-carousel .owl-nav .owl-next {
     width: 50px;
+    margin-top: 35px
   }
 
   .hero-content img {
@@ -1095,6 +1106,7 @@ body {
     transform-origin: right center;
     right: 50%;
     margin-right: -4px;
+    margin-top: 35px
   }
 
   .card-section {
