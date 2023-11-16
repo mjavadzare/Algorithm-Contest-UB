@@ -27,7 +27,7 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			min-height: 130vh;
+			min-height: 160vh;
 			background-color: #474747;
 			margin: 0;
 			direction: rtl;
@@ -43,8 +43,8 @@
 			padding: 20px;
 			border-radius: 10px;
 			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-			margin-top: 480px;
-			margin-bottom: 480px;
+			margin-top: 280px;
+			margin-bottom: 240px;
 			padding-left: 30px;
 			padding-right: 30px;
 		}
@@ -74,18 +74,21 @@
 
 
 		/* Large mobile screens */
-		@media screen and (max-width: 470px) {
+		@media screen and (max-width: 767px) {
 			body {
-				min-height: 170vh;
+				min-height: 230vh;
 			}
 
 			.container {
 				max-width: 85%;
-				margin-top: 900px;
-				margin-bottom: 900px;
+				margin-top: 850px;
+				margin-bottom: 800px;
 			}
 
-			h1,
+			h1 {
+				font-size:x-large;
+			}
+
 			h2,
 			h3 {
 				font-size: larger;

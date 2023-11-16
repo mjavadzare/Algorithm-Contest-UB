@@ -54,10 +54,11 @@ body {
 }
 
 .header-section .logo img {
-  width: auto;
   -webkit-transition: all 0.4s ease 0s;
   -o-transition: all 0.4s ease 0s;
   transition: all 0.4s ease 0s;
+  width: 111px;
+	height: 60px;
 }
 
 .header-section .menu-list {
