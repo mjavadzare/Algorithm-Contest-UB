@@ -443,7 +443,7 @@
                                           </div>
                                     </div>
                                     <div class="form-group form-button">
-                                        <button type="submit" class="form-submit">ثبت تیم</button>
+                                        <button type="submit" class="form-submit" disabled>ثبت تیم</button>
                                     </div>
 
                         </form>
@@ -463,12 +463,13 @@
     <!-- JS -->
     <script>
         const agreeTermCheckbox = document.getElementById('agree-term');
-        const submitButton = document.getElementById('submit-button');
-
+        const submitButton = document.querySelector('.form-submit');
+    
         agreeTermCheckbox.addEventListener('change', function () {
             submitButton.disabled = !this.checked;
         });
     </script>
+    
     <script>
         var formVisible = false;
 

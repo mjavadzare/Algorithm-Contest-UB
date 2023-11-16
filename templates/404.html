@@ -6,6 +6,7 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Error 404</title>
+	<link href="{% static 'pics/icon.png' %}" rel="shortcut icon"/>
 	<link type="text/css" href="{% static 'error_404/css/style.css' %}" rel="stylesheet" />
 </head>
 <body class="bg-purple">
@@ -13,12 +14,12 @@
 		<!-- start logo and menu -->
 		<div class="custom-navbar">
 			<div class="brand-logo">
-				<img src="{% static 'error_404/pics/logo.svg' %}" width="80px">
+				<img src="{% static 'pics/logo.png' %}" width="80px">
 			</div>
 			<div class="navbar-links">
 				<ul>
 					<li><a href="{% url 'website:index' %}" target="_blank">صفحه نخست</a></li>
-					<li><a href="{% url 'website:about' %}" target="_blank">درباره ما</a></li>
+					<li><a href="{% url 'website:contact' %}" target="_blank">تماس با ما</a></li>
 				</ul>
 			</div>
 		</div>
@@ -26,7 +27,7 @@
 		<!-- start content -->
 		<div class="central-body">
 			<img class="image-404" src="{% static 'error_404/pics/404.png' %}" width="300px">
-			<a href="#" class="btn-go-home" target="_blank">بازگشت</a>
+			<a href="{% url 'website:index' %}" class="btn-go-home" target="_blank">صفحه نخست</a>
 		</div>
 		<div class="objects">
 			<img class="object_rocket" src="{% static 'error_404/pics/rocket.svg' %}" width="40px">
