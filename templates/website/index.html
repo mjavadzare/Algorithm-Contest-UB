@@ -26,15 +26,18 @@
 	/* Large mobile screens */
 	@media screen and (min-width: 767px) {
 		#bg1 {
-			background-image: url('{% static 'pics/desktop/bg1.jpg' %}')
+			background-image: url('{% static 'pics/desktop/bg1.jpg' %}');
+			background-size:100% 100%;
 		}
 
 		#bg2 {
-			background-image: url('{% static 'pics/desktop/bg3.jpg' %}')
+			background-image: url('{% static 'pics/desktop/bg3.jpg' %}');
+			background-size:100% 100%;
 		}
 
 		#bg3 {
-			background-image: url('{% static 'pics/desktop/baner4.jpg' %}')
+			background-image: url('{% static 'pics/desktop/baner4.jpg' %}');
+			background-size:100% 100%;
 		}
 
 	}
@@ -43,15 +46,17 @@
 	@media screen and (max-width: 767px) {
 		#bg1 {
 			background-image: url('{% static 'pics/mobile/bg1.jpg' %}');
-
+			background-size:100% 100%;
 		}
 
 		#bg2 {
-			background-image: url('{% static 'pics/mobile/baner-mobile1.jpg' %}')
+			background-image: url('{% static 'pics/mobile/baner-mobile1.jpg' %}');
+			background-size:100% 100%;
 		}
 
 		#bg3 {
-			background-image: url('{% static 'pics/mobile/bg3.jpg' %}')
+			background-image: url('{% static 'pics/mobile/bg3.jpg' %}');
+			background-size:100% 100%;
 		}
 	}
 </style>
@@ -114,23 +119,17 @@
 
 	<!-- slider -->
 	<div id="hero-slider" class="owl-carousel">
-		<!-- <div class="item  hero-item" data-bg="{% static 'pics/bg3.jpg' %}"></div>
-		<div class="item  hero-item" data-bg="{% static 'pics/baner4.jpg' %}"></div>
-		<div class="item  hero-item" data-bg="{% static 'pics/bg1.jpg' %}"></div> -->
-		<!-- <img class="hero-image" src="{% static 'pics/bg3.jpg' %}" />
-		<img class="hero-image" src="{% static 'pics/baner4.jpg' %}" />
-		<img class="hero-image" src="{% static 'pics/bg1.jpg' %}" /> -->
 
-		<div class="hero-image" id="bg1" style="background-position: center center;"></div>
-		<div class="hero-image" id="bg2" style="background-position: center center;"></div>
-		<div class="hero-image" id="bg3" style="background-position: center center;"></div>
+		<div class="hero-image" id="bg1"></div>
+		<div class="hero-image" id="bg2"></div>
+		<div class="hero-image" id="bg3"></div>
 	</div>
 </div>
 <!-- Intro Section -->
 
 
 <!-- About section -->
-<div class="about-section">
+<div class="about-section" style="margin-top: -35px;">
 	<div class="overlay"></div>
 	<!-- card section -->
 	<div class="card-section">
@@ -348,7 +347,7 @@
 		<!-- <extra js>-->
 		{% block extra_js %}
 		<script>
-			const text = "اولین دوره مسابقات برنامه نویسی الگوریتمی دانشگاه بجنورد";
+			const text = "اولین دوره مسابقات برنامه نویسی الگوریتمی دانشگاه دولتی بجنورد";
 			const typingElement = document.getElementById('typing-text');
 			let index = 0;
 
