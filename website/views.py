@@ -4,6 +4,7 @@ from django.views.generic import (
 )
 from django.urls import reverse_lazy
 from django.contrib.messages.views import SuccessMessageMixin
+from django.contrib import messages
 
 from .models import Contact, Team
 from blog.models import Post
@@ -66,9 +67,13 @@ class CreateTeam(SuccessMessageMixin, CreateView):
         "student_number3",
         "agree",
     ]
-    success_message = ".تیم شما با موفقیت ثبت شد. لطفا برای پرداخت هزینه ورودی به اطلاعیه ها مراجعه کنید "
+    success_message = "درخواست ثبت نام شما با موفقت ثبت شد.\nثبت نهایی پس از تایید پرداخت هزینه توسط دبیر‌اجرایی انجام میشود و نتیجه از طریق ایمیل و شماره تلفن اعضا اعلام خواهد شد."
     def form_valid(self, form):
         return super().form_valid(form)
+    
+    def form_invalid(self, form):
+        messages.error(self.request, "خطا در ارسال فرم. لطفاً اطلاعات را بررسی کنید.")
+        return super().form_invalid(form)
 
 class SuccessView(ListView):
     model = Team

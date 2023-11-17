@@ -1,50 +1,138 @@
-{% extends 'base.html' %}
 {% load static %}
-{% load thumbnail %}
 
-<!-- <title>  -->
-{% block title %} Successful {% endblock %}
-<!-- <extra css>-->
-{% block extra_css %}{% endblock %}
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
 
-<!-- <body> -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Successful</title>
 
-{% block content %}
+    <!-- Font Icon -->
+    <link rel="stylesheet" href="{% static 'fonts/material-icon/css/material-design-iconic-font.min.css' %}">
+
+    <!-- Main css -->
+    <!-- Favicon -->
+    <link href="{% static 'pics/favicon.ico' %}" rel="shortcut icon" />
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #474747;
+            margin: 0;
+            direction: rtl;
+            font-family: "pick";
+            padding: 20px;
+        }
+
+        .container {
+
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 280px;
+            margin-bottom: 240px;
+            padding-left: 30px;
+            padding-right: 30px;
+        }
 
 
+        h1 {
+            color: #038fac;
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+
+        h2,
+        h3 {
+            color: #038fac;
+            text-align: right;
+            margin-top: 40px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            text-align: justify;
+            line-height: 1.6;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
 
 
-<!-- Header section -->
-<header class="header-section">
-    <div class="logo">
-        <img src="{% static 'pics/logo.png' %}" alt=""><!-- Logo -->
-    </div>
-    <!-- Navigation -->
-    <div class="responsive"><i class="fa fa-bars"></i></div>
-    <nav>
-        <ul class="menu-list">
-            <li><a href="{% url 'website:index' %}">صفحه نخست</a></li>
-            <li class="active"><a href="{% url 'website:register' %}">ثبت نام</a></li>
-            <li><a href="{% url 'blog:index' %}">بلاگ</a></li>
-            <li><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
-            <li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
-            <li><a href="{% url 'website:contact' %}">تماس با ما</a></li>
-        </ul>
-    </nav>
+        /* Large mobile screens */
+        @media screen and (max-width: 767px) {
+            body {
+                min-height: 100vh;
+            }
 
-</header>
-<!-- Header section end -->
+            .container {
+                max-width: 85%;
+                margin-top: 850px;
+                margin-bottom: 800px;
+            }
 
-<div class="hero-section">
+            h1 {
+                font-size: 1.6em;
+                line-height: 1.3;
 
-	<div class="hero-content">
-		<div class="hero-center">
-			<img src="{% static 'pics/big-logo.png' %}" alt="">
-			{% if messages %}
-			{% for message in messages %}
-			<div class="text-center alert alert-{{ message.tags }}" style="text-align: center;
+            }
+
+            h2,
+            h3 {
+                font-size: larger;
+
+            }
+
+            p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+
+
+    <!-- Header section -->
+    <header class="header-section">
+        <div class="logo">
+            <img src="{% static 'pics/logo.png' %}" alt="" ><!-- Logo -->
+        </div>
+        <!-- Navigation -->
+        <div class="responsive"><i class="fa fa-bars"></i></div>
+        <nav>
+            <ul class="menu-list">
+                <li><a href="{% url 'website:index' %}">صفحه نخست</a></li>
+                <li class="active"><a href="{% url 'website:register' %}">ثبت نام</a></li>
+                <li><a href="{% url 'blog:index' %}">بلاگ</a></li>
+                <li><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
+                <li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
+                <li><a href="{% url 'website:contact' %}">تماس با ما</a></li>
+            </ul>
+        </nav>
+
+    </header>
+    <!-- Header section end -->
+
+    <div class="container">
+        <img src="{% static 'pics/big-logo.png' %}" alt=""  style=" margin-left: auto;
+        margin-right: auto; margin-top: 35px; display: flex; align-items: center; justify-content: center;">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="text-center alert alert-{{ message.tags }}" style="text-align: center;
             margin-bottom: 30px;
-            margin-top: 20px;
+            margin-top: 50px;
             margin-left: auto;
             margin-right: auto;
             width: auto;
@@ -54,17 +142,29 @@
             padding-bottom: 17px;
 
             font-family: 'pick-bold';">
-				{{ message|safe }}
-			</div>
-			{% endfor %}
-			{% endif %}
-
+            {{ message|safe }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        <div class="text-center" style="margin-top: 35px; margin-bottom: 30px;">
+			<a href="{% url 'website:index' %}" class="site-btn">صفحه نخست</a>
 		</div>
-	</div>
+    </div>
 
-{% endblock %}
-<!-- </body> -->
 
-<!-- <extra js>-->
-{% block extra_js %}
-{% endblock %}
+    <!--====== Javascripts & Jquery ======-->
+    <script src="{% static 'js/jquery-2.1.4.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/magnific-popup.min.js' %}"></script>
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'js/circle-progress.min.js' %}"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0YyDTa0qqOjIerob2VTIwo_XVMhrruxo"></script>
+    <script src="{% static 'js/map.js' %}"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+
+    </body>
+
+
+    <!-- Footer section end -->
+
+</html>

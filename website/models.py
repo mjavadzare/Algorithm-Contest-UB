@@ -31,14 +31,13 @@ class Team(models.Model):
     major1 = models.CharField(max_length=255, null=True, blank=True)
     student_number1 = models.CharField(max_length=20, null=True, blank=True)
 
-    first_name2 = models.CharField(max_length=255)
-    last_name2 = models.CharField(max_length=255)
-    gender2 = models.CharField(max_length=1, choices=GENDER_CHOICES)
+    first_name2 = models.CharField(max_length=255, null=True, blank=True)
+    last_name2 = models.CharField(max_length=255, null=True, blank=True)
+    gender2 = models.CharField(max_length=1, choices=GENDER_CHOICES, null=True, blank=True)
     phone2 = models.CharField(
-        max_length=11,
-        validators=[RegexValidator(r'^\d{11}$', 'Enter a valid 11-digit phone number.')]
+        max_length=11, null=True, blank=True
     )
-    email2 = models.CharField(max_length=255)
+    email2 = models.CharField(max_length=255, null=True, blank=True)
     education2 = models.CharField(max_length=1, choices=EDUCATION_CHOICES, null=True, blank=True)
     major2 = models.CharField(max_length=255, null=True, blank=True)
     student_number2 = models.CharField(max_length=20, null=True, blank=True)
@@ -46,7 +45,9 @@ class Team(models.Model):
     first_name3 = models.CharField(max_length=255, null=True, blank=True)
     last_name3 = models.CharField(max_length=255, null=True, blank=True)
     gender3 = models.CharField(max_length=1, choices=GENDER_CHOICES, null=True, blank=True)
-    phone3 = models.CharField(max_length=11, null=True, blank=True)
+    phone3 = models.CharField(
+        max_length=11, null=True, blank=True
+    )
     email3 = models.CharField(max_length=255, null=True, blank=True)
     education3 = models.CharField(max_length=1, choices=EDUCATION_CHOICES, null=True, blank=True)
     major3 = models.CharField(max_length=255, null=True, blank=True)
