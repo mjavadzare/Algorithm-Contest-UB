@@ -6,12 +6,13 @@ from django.urls import reverse_lazy
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib import messages
 
-from .models import Contact, Team
+from .models import Contact, Team, ViewCount
 from blog.models import Post
 
 
 # Create your views here.
 
+view_count = 0
 
 class IndexView(ListView):
     model = Team
@@ -25,9 +26,13 @@ class IndexView(ListView):
     def get_context_data(self, **kwargs):
         context = super(IndexView, self).get_context_data(**kwargs)
         posts = Post.objects.all().order_by("-created_date")[:6]
+        view_count = ViewCount.objects.first()
+        view_count.count += 1
+        view_count.save()
         context.update(
             {
                 "posts": posts,
+                "view_count": view_count.count
             }
         )
         return context

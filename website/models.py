@@ -85,3 +85,18 @@ class Newsletter(models.Model):
 
     def __str__(self):
         return self.email
+
+class ViewCount(models.Model):
+    name = models.CharField(max_length=255, default="site views",)
+    count = models.IntegerField(default=0)
+
+    created_date = models.DateTimeField(auto_now_add=True)
+    updated_date = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["count",]
+        verbose_name = "بازدید"
+        verbose_name_plural = "بازدیدها"
+
+    def __str__(self):
+        return self.name

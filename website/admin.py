@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Team, Contact
+from .models import Team, Contact, ViewCount
 
 # Register your models here.
 
@@ -20,4 +20,8 @@ class ContactAdmin(admin.ModelAdmin):
     list_display = ("name", "subject", "created_date", "email")
     search_fields = ("name", "subject", "message", "email")
 
+
+@admin.register(ViewCount)
+class ViewCountAdmin(admin.ModelAdmin):
+    list_display = ("name", "count",)
 
