@@ -27,7 +27,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 125vh;
+            min-height: 160vh;
             background-color: #474747;
             font-family: Arial, sans-serif;
             margin: 0;
@@ -90,14 +90,6 @@
             border-radius: 4px;
             padding-top: 5px;
             padding-bottom: 8px;
-        }
-        
-        select {
-        height: 44px;
-        margin-top: 16px;
-        margin-bottom: 16px;
-        border: 1px solid #ccc;
-        border-radius: 3px;
         }
 
         .signup-form input[type="text"],
@@ -170,7 +162,15 @@
             margin-top: 30px;
             border-radius: 4px;
         }
-
+        
+        select {
+        height: 44px;
+        margin-top: 16px;
+        margin-bottom: 16px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        }
+        
         .signup-form1 input[type="text"],
         .signup-form1 input[type="email"],
         .signup-form1 input[type="password"] {
@@ -201,7 +201,7 @@
         /* Large mobile screens */
         @media screen and (max-width: 470px) {
             body{
-                min-height: 140vh;
+                min-height: 160vh;
                 
             }
             .signup-container {
@@ -517,7 +517,7 @@
             if (formVisible) {
                 form.style.display = "none";
                 formVisible = false;
-                container.style.marginTop = "2600px";
+                container.style.marginTop = "2700px";
             } else {
                 form.style.display = "block";
                 formVisible = true;
