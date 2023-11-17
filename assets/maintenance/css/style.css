@@ -1036,11 +1036,10 @@ body {
 @media only screen and (max-width: 767px) {
 	.header-section .logo {
 		padding-top: 6px;
-		padding-bottom: 20px;
+		padding-bottom: 5px;
 	}
 	.header-section .logo img {
 		margin-top: 0px;
-		margin-bottom: 30px;
 	  }
 
   .header-section .menu-list {
