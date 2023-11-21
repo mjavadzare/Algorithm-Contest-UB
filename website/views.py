@@ -53,6 +53,7 @@ class CreateTeam(SuccessMessageMixin, CreateView):
         "phone1",
         "email1",
         "education1",
+        "major1",
         "student_number1",
         # person 2
         "first_name2",
@@ -61,6 +62,7 @@ class CreateTeam(SuccessMessageMixin, CreateView):
         "phone2",
         "email2",
         "education2",
+        "major2",
         "student_number2",
         # person 3
         "first_name3",
@@ -69,6 +71,7 @@ class CreateTeam(SuccessMessageMixin, CreateView):
         "phone3",
         "email3",
         "education3",
+        "major3",
         "student_number3",
         "agree",
     ]
