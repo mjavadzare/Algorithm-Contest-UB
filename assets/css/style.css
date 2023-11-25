@@ -377,11 +377,11 @@ ul {
 /* image height in mobile view */
 @media (max-width: 767px) {
 	.hero-image {
-		height: 500px;
+		height: 450px;
 	}
 
 	.hero-content {
-		height: 500px;
+		height: 450px;
 	}
 }
 

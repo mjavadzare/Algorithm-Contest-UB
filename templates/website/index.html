@@ -23,13 +23,13 @@
 	}
 
 
-	/* Large mobile screens */
+	/* Large desktop screens */
 	@media screen and (min-width: 767px) {
 		#bg1 {
 			background-image: url('{% static 'pics/desktop/bg1.jpg' %}');
 			background-size: 100% 100%;
 		}
-
+		
 		#bg2 {
 			background-image: url('{% static 'pics/desktop/bg3.jpg' %}');
 			background-size: 100% 100%;
@@ -39,6 +39,11 @@
 			background-image: url('{% static 'pics/desktop/baner4.jpg' %}');
 			background-size: 100% 100%;
 		}
+
+		.col-md-3{
+			margin-right: 110px;
+		}
+		
 
 	}
 
@@ -53,10 +58,14 @@
 			background-image: url('{% static 'pics/mobile/bg3.jpg' %}');
 			background-size: 100% 100%;
 		}
-
+		
 		#bg3 {
 			background-image: url('{% static 'pics/mobile/baner-mobile1.jpg' %}');
 			background-size: 100% 100%;
+		}
+		.col-md-3 a{
+			margin-right: 0px;
+			max-height: 5px;
 		}
 	}
 </style>
@@ -224,15 +233,37 @@
 
 				</div>
 			</div>
-			<video controls style="margin-bottom: 100px; max-height: 50%; max-width: 75%; 
+			<video controls style="margin-bottom: 40px; max-height: 50%; max-width: 75%; 
     		display: block;
     		margin-left: auto;
     		margin-right: auto;
     		object-fit: contain;">
 				<source src="{% static 'videos/ProShow-Slideshow-1.mp4' %}" type="video/mp4">
 			</video>
-			<div class="text-center mt60">
-				<a href="{% url 'blog:detail' pk=1 %}" class="site-btn">اطلاعات بیشتر</a>
+			<div  style="display: flex;
+			  justify-content: center;
+			   align-items: center;
+			    text-align: center;">
+				<div class="col-md-3">
+					<p style="text-align: justify;">
+						
+						<a href="https://www.instagram.com/peyvand.rayaneh/" target="blank" style="margin-left: 10px; background-color:#00000000;">
+							<img align="center" src="{% static 'pics/icons/instagram.png' %}" alt="instagram" height="30" width="30" /></a>
+						<a href="https://www.instagram.com/peyvand.rayaneh/" target="blank" style="background-color:#00000000; color: #fff;">peyvand.rayaneh</a>
+					</p>
+				</div>
+				<div class="col-md-3">
+					<p style="text-align: justify;">
+						
+						<a href="https://peyvandrayaneh.ir" target="blank" style="margin-left: 10px; background-color:#00000000;">
+							<img align="center" src="{% static 'pics/icons/site.png' %}" alt="website" height="30" width="30" /></a>
+						<a href="https://peyvandrayaneh.ir" target="blank" style="background-color:#00000000; color: #fff;">www.peyvandrayaneh.ir</a>
+					</p>
+				</div>
+				
+			</div>
+			<div class="text-center mt60" style="margin-top: 10px;">
+				<a href="{% url 'blog:detail' pk=1 %}" class="site-btn">درباره پیوند رایانه</a>
 			</div>
 		</div>
 	</div>
