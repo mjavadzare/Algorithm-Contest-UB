@@ -531,10 +531,15 @@ ul {
 	-webkit-transform: translateY(50%);
 	-ms-transform: translateY(50%);
 	transform: translateY(50%);
-	margin-top: -90px;
+	margin-top: 0px;
 }
 
 .intro-video img {
+	-webkit-box-shadow: 0 0 50px rgba(0, 0, 0, 0.35);
+	box-shadow: 0 0 50px rgba(0, 0, 0, 0.35);
+}
+
+.intro-video video {
 	-webkit-box-shadow: 0 0 50px rgba(0, 0, 0, 0.35);
 	box-shadow: 0 0 50px rgba(0, 0, 0, 0.35);
 }

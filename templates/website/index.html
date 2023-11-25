@@ -185,13 +185,12 @@
 
 
 	<!-- About contant -->
-	<div class="about-contant">
+	<div class="about-contant" style="padding-bottom: 100px;">
 		<div class="container">
 			<div class="section-title" style="text-align: center;">
 				<h2>مسابقه <span>الگوریتم برنامه نویسی</span> دانشگاه بجنورد</h2>
 			</div>
-			<div class="row" style="padding-bottom: 100px ;
-			 display: flex;
+			<div  style="display: flex;
 			  justify-content: center;
 			   align-items: center;
 			    text-align: center;">
@@ -205,20 +204,36 @@
 					</p>
 				</div>
 			</div>
-			<!-- <div class="text-center mt60">
-				<a href="" class="site-btn">بیشتر</a>
-			</div> -->
+			
 			<!-- popup video -->
-			<!-- <div class="intro-video">
-				<div class="row">
-					<div class="col-md-8 col-md-offset-2">
-						<img src="{% static 'pics/video.jpg' %}" alt="">
-						<a href="#" class="video-popup">
-							<i class="fa fa-play"></i>
-						</a>
-					</div>
+			<div class="section-title" style="text-align: center; margin-top: 150px;">
+				<h2>با حمایت شرکت <span>پیوند رایانه</span> </h2>
+			</div>
+			<div style="
+			padding-bottom: 50px ;
+			 display: flex;
+			  justify-content: center;
+			   align-items: center;
+			text-align: center;">
+				<div class="col-md-7">
+					<p style="text-align: justify;">
+						پیوند رایانه با ارائه خدمات و محصولات برتر در زمینه فناوری اطلاعات، به عنوان یکی از پیشگامان در صنعت، نشان داده است که به پیشرفت و توسعه دانش و فهم عمیق از علوم کامپیوتر اهمیت می‌دهد.
+
+حمایت پیوند رایانه به عنوان اسپانسر اصلی این مسابقات، یک فرصت بی‌نظیر برای دانشجویان خراسان شمالی به منظور بهبود مهارت‌های الگوریتمی و برنامه‌نویسی فراهم می‌کند. این رویداد، زمینه‌ای مناسب برای ارتقاء توانمندی‌های دانشجویان در حوزه علوم کامپیوتر و فناوری اطلاعات است و به آنان فرصتی فراهم می‌آورد تا با چالش‌ها و مسائل مختلف مواجه شده و مهارت‌های خود را به چالش بکشند.
+					</p>
+
 				</div>
-			</div> -->
+			</div>
+			<video controls style="margin-bottom: 100px; max-height: 50%; max-width: 75%; 
+    		display: block;
+    		margin-left: auto;
+    		margin-right: auto;
+    		object-fit: contain;">
+				<source src="{% static 'videos/ProShow-Slideshow-1.mp4' %}" type="video/mp4">
+			</video>
+			<div class="text-center mt60">
+				<a href="{% url 'blog:detail' pk=1 %}" class="site-btn">اطلاعات بیشتر</a>
+			</div>
 		</div>
 	</div>
 </div>
@@ -226,7 +241,7 @@
 
 
 <!-- Services section -->
-<div class="services-section spad">
+<div class="services-section spad" style="padding-top: 150px;">
 	<div class="container">
 		<div class="section-title dark">
 			<h2>با شرکت در <span>مسابقه</span> مهارت های خود را به چالش بکشید.</h2>
