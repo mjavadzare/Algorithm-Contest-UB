@@ -20,15 +20,21 @@ class IndexView(ListView):
     context_object_name = "teams"
 
     def get_queryset(self):
-        # return all the Team objects
         return self.model.objects.all()
 
     def get_context_data(self, **kwargs):
         context = super(IndexView, self).get_context_data(**kwargs)
         posts = Post.objects.all().order_by("-created_date")[:6]
-        view_count = ViewCount.objects.first()
-        view_count.count += 1
-        view_count.save()
+
+        # دریافت یا ایجاد رکورد ViewCount
+        view_count, created = ViewCount.objects.get_or_create(id=1)
+
+        # افزایش تعداد بازدید
+        if not self.request.session.get('has_visited', False):
+            view_count.count += 1
+            view_count.save()
+            self.request.session['has_visited'] = True
+
         context.update(
             {
                 "posts": posts,
@@ -36,6 +42,7 @@ class IndexView(ListView):
             }
         )
         return context
+
 
 class CreateTeam(SuccessMessageMixin, CreateView):
     model = Team
@@ -123,4 +130,47 @@ class CountdownView(ListView):
     def get_queryset(self):
         # return all the Team objects
         return self.model.objects.all()
+        
+
+
+import openpyxl
+from django.http import HttpResponse
+from .models import Team
+
+
+def export_teams_to_excel(request):
+    # ایجاد فایل اکسل
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    sheet.title = "Teams"
+
+    # عناوین ستون‌ها
+    sheet.append([
+        "Team Name", "University", "Language", "Agree",
+        "Member1 First Name", "Member1 Last Name", "Member1 Gender", "Member1 Phone", "Member1 Email", "Member1 Education", "Member1 Major", "Member1 Student Number",
+        "Member2 First Name", "Member2 Last Name", "Member2 Gender", "Member2 Phone", "Member2 Email", "Member2 Education", "Member2 Major", "Member2 Student Number",
+        "Member3 First Name", "Member3 Last Name", "Member3 Gender", "Member3 Phone", "Member3 Email", "Member3 Education", "Member3 Major", "Member3 Student Number",
+    ])
+
+    # اضافه کردن داده‌ها
+    for team in Team.objects.all():
+        sheet.append([
+            team.team_name,
+            team.university or "",
+            team.language,
+            "Yes" if team.agree else "No",
+            # اطلاعات عضو اول
+            team.first_name1, team.last_name1, team.get_gender1_display() if team.gender1 else "", team.phone1, team.email1, team.get_education1_display() if team.education1 else "", team.major1, team.student_number1,
+            # اطلاعات عضو دوم
+            team.first_name2 or "", team.last_name2 or "", team.get_gender2_display() if team.gender2 else "", team.phone2 or "", team.email2 or "", team.get_education2_display() if team.education2 else "", team.major2 or "", team.student_number2 or "",
+            # اطلاعات عضو سوم
+            team.first_name3 or "", team.last_name3 or "", team.get_gender3_display() if team.gender3 else "", team.phone3 or "", team.email3 or "", team.get_education3_display() if team.education3 else "", team.major3 or "", team.student_number3 or "",
+        ])
+
+    # تنظیم پاسخ HTTP برای دانلود فایل
+    response = HttpResponse(content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    response["Content-Disposition"] = 'attachment; filename="teams_data.xlsx"'
+    workbook.save(response)
+    return response
+
     
