@@ -44,7 +44,7 @@ rjsmin==1.2.1
 six==1.16.0
 sorl-thumbnail==12.9.0
 soupsieve==2.4.1
-sqlparse==0.4.4
+sqlparse>=0.5.0
 telepath==0.3
 tzdata==2023.3
 urllib3==1.26.15
