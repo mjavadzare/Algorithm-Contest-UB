@@ -123,7 +123,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'name',
-        'USER': 'user,
+        'USER': 'user',
         'PASSWORD': 'password',
         'HOST':'localhost',
         'PORT':'3306',
@@ -227,3 +227,12 @@ LOGGING = {
 }
 
 
+import sys
+
+if 'test' in sys.argv or 'pytest' in sys.modules:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': ':memory:',
+        }
+    }
