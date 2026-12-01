@@ -155,7 +155,7 @@
     <script src="{% static 'js/magnific-popup.min.js' %}"></script>
     <script src="{% static 'js/owl.carousel.min.js' %}"></script>
     <script src="{% static 'js/circle-progress.min.js' %}"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0YyDTa0qqOjIerob2VTIwo_XVMhrruxo"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={API KEY}"></script>
     <script src="{% static 'js/map.js' %}"></script>
     <script src="{% static 'js/script.js' %}"></script>
 
