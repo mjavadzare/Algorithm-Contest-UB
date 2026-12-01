@@ -1,11 +1,23 @@
-# Algorithm Contest UB
+# Algorithm Contest UB (UBPC)
 
-Official web platform for the **University of Bojnord (UB) Algorithm & Programming Contest**, built with Django. Originally developed and deployed across three editions of the contest, and open-sourced to support future student organizers.
+Official web platform for the **University of Bojnord Programming Contest (UBPC)**, built with Django for the **Computer Science Association of University of Bojnord**. Originally developed in collaboration with members of the association and deployed across three editions of the contest, it is now open-sourced to support future student organizers.
 
 ## Features
 
--   **Django Admin Panel**: Built-in administrative interface for managing participants and contest records.
+-   **Live Countdown Timer**: Real-time countdown displaying days, hours, minutes, and seconds until contest start.
+-   **Contest Information & Blog**: Dedicated sections for event schedule, venue details, rules & regulations, blog posts, and contact information.
+-   **Django Admin Panel**: Built-in administrative interface for managing participants, content, and contest records.
 -   **Responsive Persian UI**: Styled with Bootstrap, Font Awesome, jQuery, Owl Carousel, Magnific Popup, and the Vazir font, including a custom 404 error page.
+
+## Screenshots
+
+|       Home & Hero Slider        |      Event Overview & Schedule      |
+| :-----------------------------: | :---------------------------------: |
+| ![Home Page](screenshots/1.jpg) | ![Event Details](screenshots/2.jpg) |
+
+|         Live Countdown Timer          |
+| :-----------------------------------: |
+| ![Countdown Timer](screenshots/3.jpg) |
 
 ## Tech Stack
 
@@ -72,6 +84,10 @@ python manage.py test
 -   Set `DEBUG=False` and configure `ALLOWED_HOSTS` in production.
 -   Run `python manage.py collectstatic` before serving static files.
 -   Keep all credentials (`SECRET_KEY`, database passwords, and Gmail App Passwords) in environment variables.
+
+## Acknowledgments
+
+Built with the collaboration and support of the **Computer Science Association of University of Bojnord** members across three editions of the UBPC.
 
 ## License
 
