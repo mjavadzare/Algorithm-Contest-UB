@@ -90,6 +90,18 @@ class CreateTeam(SuccessMessageMixin, CreateView):
         messages.error(self.request, "خطا در ارسال فرم. لطفاً اطلاعات را بررسی کنید.")
         return super().form_invalid(form)
 
+
+class SponserView(ListView):
+
+    model = Team
+    template_name = "website/sponser.html"
+    context_object_name = "teams"
+
+    def get_queryset(self):
+        # return all the Team objects
+        return self.model.objects.all()
+        
+
 class SuccessView(ListView):
     model = Team
     template_name = "website/successful.html"
@@ -120,7 +132,8 @@ class TermsView(ListView):
     def get_queryset(self):
         # return all the Team objects
         return self.model.objects.all()
-    
+        
+        
 class CountdownView(ListView):
 
     model = Team

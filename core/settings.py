@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,8 +26,10 @@ SECRET_KEY = 'django-insecure-mcsbwqnmp2zywjc^ekf7no1&occhba94y!u(o+q4tk_7ew^m-7
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["www.ubpc.ir","ubpc.ir","localhost", "mail.ubpc.ir"]
 
+import pymysql
+pymysql.install_as_MySQLdb()
 
 # Application definition
 
@@ -57,7 +60,7 @@ INSTALLED_APPS = [
     "requests",
 ]
 
-SITE_ID = 1
+SITE_ID = 2
 
 # robots
 ROBOTS_USE_HOST = False
@@ -115,13 +118,21 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'name',
+        'USER': 'user,
+        'PASSWORD': 'password',
+        'HOST':'localhost',
+        'PORT':'3306',
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'use_unicode': True,
+        },
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/4.1/ref/settings/#auth-password-validators
@@ -151,7 +162,7 @@ TIME_ZONE = "Asia/Tehran"
 
 USE_I18N = True
 
-USE_TZ = True
+USE_TZ = False
 
 
 # Static files (CSS, JavaScript, Images)
@@ -159,8 +170,8 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 MEDIA_URL = "/media/"
-STATIC_ROOT = BASE_DIR / "static"
-MEDIA_ROOT = BASE_DIR / "media"
+STATIC_ROOT = "/home/user/public_html/static"
+MEDIA_ROOT = "/home/user/public_html/media"
 
 STATICFILES_DIRS = [
     BASE_DIR / "assets",
@@ -188,3 +199,31 @@ LOGIN_REDIRECT_URL = "accounts/login/"
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
+
+
+
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'file': {
+            'level': 'ERROR',
+            'class': 'logging.FileHandler',
+            'filename': os.path.join(BASE_DIR, 'logs', 'django.log'),
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['file'],
+            'level': 'ERROR',
+            'propagate': True,
+        },
+        '': {  # root logger برای خطاهای Python
+            'handlers': ['file'],
+            'level': 'ERROR',
+        },
+    },
+}
+
+

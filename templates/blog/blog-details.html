@@ -32,6 +32,7 @@
 			<ul class="menu-list">
 				<li><a href="{% url 'website:index' %}">صفحه نخست</a></li>
 				<li><a href="{% url 'website:register' %}">ثبت نام</a></li>
+				<li><a href="{% url 'website:sponser' %}">حامیان مسابقه</a></li>
 				<li class="active"><a href="{% url 'blog:index' %}">بلاگ</a></li>
 				<li><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
 				<li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
@@ -66,20 +67,19 @@
 					<!-- Single Post -->
 					<div class="single-post">
 						<div class="post-thumbnail">
-							<img src="{{post.image}}" alt="">
-							<div class="post-date">
-								<h2>{{post.created_date|jalali_day}}</h2>
-								<h3>{{post.created_date|jalali_month_name}} {{post.created_date|jalali_year}}</h3>
-							</div>
+							<img src="{{post.image.url}}" alt="">
+							<!--<div class="post-date">-->
+							<!--	<h2>{{post.created_date|jalali_day}}</h2>-->
+							<!--	<h3>{{post.created_date|jalali_month_name}} {{post.created_date|jalali_year}}</h3>-->
+							<!--</div>-->
 						</div>
 						<div class="post-content">
-							<h2 class="post-title" style="font-weight:bolder;">{{post.title}}</h2>
+							<h2 class="post-title" style="font-weight:bolder; line-height:1.5;">{{post.summary}}</h2>
 							<!-- <div class="post-meta">
 								<a href="">نام و نام خانوادگی</a>
 								<a href="">دسته بندی</a>
 								<a href="">2 کامنت</a>
 							</div> -->
-							{{post.summary}}
 							{{post.content|safe}}
 							</div>
 						<!-- Post Author -->

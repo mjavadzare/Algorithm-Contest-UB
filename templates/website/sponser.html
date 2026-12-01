@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load jalali_filters %}
+<!-- <title>  -->
+{% block title %}Sponser{% endblock %}
+<!-- <extra css>-->
+{% block extra_css %}
+
+<style>
+
+	#typing-text {
+		font-family: 'pick', monospace;
+		border-right: 2px solid;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+
+	h2 {
+		line-height: 1.5;
+	}
+    h3 {
+		line-height: 1.5;
+	}
+
+	.owl-dots {
+		margin-top: 35px;
+	}
+    .sponsor-title {
+    font-size: 24px;
+    text-align: center;
+    font-weight: bold;
+    }   
+
+	/* Large desktop screens */
+	@media screen and (min-width: 767px) {
+		
+		.col-md-3{
+			margin-right: 110px;
+		}
+		
+
+	}
+
+	/* Large mobile screens */
+	@media screen and (max-width: 767px) {
+		.col-md-3 a{
+			margin-right: 0px;
+			max-height: 5px;
+		}
+		.responsive-box {
+        max-width: 93% !important;
+        }
+        img {
+    			max-width: 100%;
+    			max-height: 250px;
+		}
+	}
+</style>
+{% endblock %}
+
+<!-- <body> -->
+
+{% block content %}
+
+
+	<!-- Header section -->
+	<header class="header-section">
+		<div class="logo">
+			<img src="{% static 'pics/logo.png' %}" alt=""><!-- Logo -->
+		</div>
+		<!-- Navigation -->
+		<div class="responsive"><i class="fa fa-bars"></i></div>
+		<nav>
+			<ul class="menu-list">
+				<li><a href="{% url 'website:index' %}">صفحه نخست</a></li>
+				<li><a href="{% url 'website:register' %}">ثبت نام</a></li>
+				<li class="active"><a href="{% url 'website:sponser' %}">حامیان مسابقه</a></li>
+				<li><a href="{% url 'blog:index' %}">بلاگ</a></li>
+				<li><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
+				<li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
+				<li><a href="{% url 'website:contact' %}">تماس با ما</a></li>
+			</ul>
+		</nav>
+	</header>
+	<!-- Header section end -->
+
+
+    <!-- Page header -->
+    <div class="page-top-section">
+    	<div class="overlay"></div>
+    
+    	<div class="container text-right">
+    
+    		<div class="page-info">
+    
+    			<h2>حامیان مسابقه</h2>
+    			<div class="page-links">
+    				<a href="{% url 'website:index' %}" style="background-color: rgba(240, 248, 255, 0);">صفحه نخست</a>
+    				<span>حامیان مسابقه</span>
+    			</div>
+    		</div>
+    	</div>
+    
+    </div>
+	<!-- Page header end-->
+
+
+	<!-- page section -->
+	<div class="page-section spad">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 col-sm-7 blog-posts">
+					<!-- Single Post -->
+					<div class="single-post">
+						<div class="post-thumbnail">
+							<img src="{% static 'pics/sponser/sponser-blog-wide.jpg' %}" alt="">
+							
+						</div>
+						<div class="post-content">
+							<p>&nbsp;</p>
+
+                            <h3 style="text-align:center"><strong>آموزشگاه خیام بجنورد</strong></h3>   
+                            </br>
+                            </br>
+                            <p>&quot;آینده&zwnj;تان را با مهارت&zwnj;های امروز بسازید!&quot;</p>
+                            
+                            <p>آموزشگاه خیام، جایی برای یادگیری حرفه&zwnj;ای در دنیای طراحی وب و برنامه&zwnj;نویسیه! در خیام، دوره&zwnj;های متنوعی رو از پایه تا پیشرفته داریم، از طراحی سایت با HTML، CSS، PHP و JavaScript گرفته تا برنامه&zwnj;نویسی با پایتون، هوش مصنوعی و فریم&zwnj;ورک&zwnj;های پرطرفداری مثل Laravel و React. تمام کلاس&zwnj;ها حضوری و کاملاً پروژه&zwnj;محور برگزار می&zwnj;شن، تا شما بتونید مهارت&zwnj;هاتون رو به&zwnj;صورت عملی و کاربردی یاد بگیرید. اگر دنبال یه یادگیری صمیمانه و حرفه&zwnj;ای هستید، خیام یه انتخاب عالیه!</p>
+                            
+                            <img src="{% static 'pics/sponser/sponser-khayyam-banner.jpg' %}" class="responsive-box" alt="" style="margin-bottom: 40px; max-height: 50%; max-width: 40%; 
+                    		display: block;
+                    		margin-left: auto;
+                    		margin-right: auto;
+                    		object-fit: contain;
+                    		"" />
+                    		
+                    
+						
+						
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<!-- page section end-->
+
+
+
+{% endblock %}
+<!-- </body> -->
+
+<!-- <extra js>-->
+{% block extra_js %}{% endblock %}

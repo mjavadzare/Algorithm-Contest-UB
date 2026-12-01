@@ -14,7 +14,7 @@
 
     <!-- Main css -->
     <!-- Favicon -->
-    <link href="{% static 'pics/favicon.ico' %}" rel="shortcut icon" />
+	<link href="{% static 'pics/icon.png' %}" rel="shortcut icon"/>
     <!-- Stylesheets -->
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
     <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
@@ -42,7 +42,7 @@
             justify-content: center;
             align-items: center;
             height: 100%;
-            margin-top: 2550px;
+            margin-top: 3050px;
             margin-bottom: 150px;
             position: relative;
 
@@ -240,6 +240,7 @@
             <ul class="menu-list">
                 <li><a href="{% url 'website:index' %}">صفحه نخست</a></li>
                 <li class="active"><a href="{% url 'website:register' %}">ثبت نام</a></li>
+                <li><a href="{% url 'website:sponser' %}">حامیان مسابقه</a></li>
                 <li><a href="{% url 'blog:index' %}">بلاگ</a></li>
                 <li><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
                 <li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
@@ -254,6 +255,7 @@
             <div class="container">
                 <div class="signup-container">
                     <div class="signup-form">
+                        
                         <h2 class="form-title" style="color: #e0f6ff ;">شرکت در مسابقه</h2>
                         <form method="POST" action="{% url 'website:register' %}" class="register-form">
 
@@ -339,8 +341,8 @@
                                         <label><i class="zmdi zmdi-account material-icons-name"></i></label>
                                         <input type="text" name="major1" placeholder="رشته تحصیلی" />
                                     </div>
-                                    <h5>شماره دانشجویی</h5>
-                                    <div class="form-group">
+                                    <h5>شماره دانشجویی (اختیاری)</h5>
+                                        <div class="form-group">
                                         <label><i class="zmdi zmdi-account material-icons-name"></i></label>
                                         <input type="text" name="student_number1" placeholder="شماره دانشجویی" />
                                     </div>
@@ -391,7 +393,7 @@
                                             <label><i class="zmdi zmdi-account material-icons-name"></i></label>
                                             <input type="text" name="major2" placeholder="رشته تحصیلی" />
                                         </div>
-                                        <h5>شماره دانشجویی</h5>
+                                        <h5>شماره دانشجویی (اختیاری)</h5>
                                         <div class="form-group">
                                             <label><i class="zmdi zmdi-account material-icons-name"></i></label>
                                             <input type="text" name="student_number2" placeholder="شماره دانشجویی" />
@@ -444,7 +446,7 @@
                                                 <label><i class="zmdi zmdi-account material-icons-name"></i></label>
                                                 <input type="text" name="major3" placeholder="رشته تحصیلی" />
                                             </div>
-                                            <h5>شماره دانشجویی</h5>
+                                            <h5>شماره دانشجویی (اختیاری)</h5>
                                             <div class="form-group">
                                                 <label><i class="zmdi zmdi-account material-icons-name"></i></label>
                                                 <input type="text" name="student_number3"
@@ -462,28 +464,34 @@
                                         </label>
                                         <label class="label-agree-term" style="margin-top: 20px;">
 
-                                            برای پرداخت هزینه شرکت در مسابقه مبلغ ذکر شده را (150 هزار تومان برای
-                                            دانشجویان دانشگاه بجنورد و 170 هزار تومان برای باقی افراد) به شماره کارت زیر
+                                            برای پرداخت هزینه شرکت در مسابقه، به ازای هر نفر مبلغ 175 هزار تومان به شماره کارت زیر
                                             واریز نمائید و عکس رسید به همراه نام تیم را برای مسئول ثبت نام با آیدی
                                             تلگرام
-                                            <a href="http://t.me/masoud_kve">
-                                                Masoud_kve@
+                                            <a href="http://t.me/iliya_zarei">
+                                                Iliya_zarei@
                                             </a>
                                             ارسال کنید.
 
                                         </label>
-
+                                        
                                         <div style="font-weight: bold;">
                                             <p style="margin-top: 20px;">برای کپی کردن شماره کارت روی آن کلیک کنید:</p>
                                             <!-- افزودن تگ span برای قابلیت کلیک و کپی -->
-                                            <p>شماره کارت (علی لک زائی)</p>
-                                            <span id="textToCopy" onclick="copyToClipboard()">6219861943859065</span>
+                                            <p>شماره کارت (ایلیا زارعی)</p>
+                                            <span id="textToCopy" onclick="copyToClipboard()">5859831826173949</span>
                                         </div>
                                     </div>
                                     <div class="form-group form-button">
                                         <button type="submit" class="form-submit" disabled>ثبت تیم</button>
                                     </div>
-
+                                    <!--<h2 class="form-title" style="color: #e0f6ff ;">حامیان ما</h2>-->
+                                    <img src="{% static 'pics/sponser/sponser-minimized-new.jpg' %}" alt="" style="margin-bottom: 40px; max-height: 90%; max-width: 100%; 
+                                		display: block;
+                                		margin-left: auto;
+                                		margin-right: auto;
+                                		object-fit: contain;
+                                		border-radius: 4px;   /* ← این مقدار گوشه‌ها رو curve می‌کنه */
+                                		">
                         </form>
 
 
@@ -517,11 +525,11 @@
             if (formVisible) {
                 form.style.display = "none";
                 formVisible = false;
-                container.style.marginTop = "2700px";
+                container.style.marginTop = "3075px";
             } else {
                 form.style.display = "block";
                 formVisible = true;
-                container.style.marginTop = "3500px";
+                container.style.marginTop = "4200px";
 
             }
         }

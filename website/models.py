@@ -88,7 +88,7 @@ class Newsletter(models.Model):
 
 class ViewCount(models.Model):
     name = models.CharField(max_length=255, default="site views",)
-    count = models.IntegerField(default=0)
+    count = models.PositiveIntegerField(default=0)
 
     created_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(auto_now=True)

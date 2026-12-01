@@ -31,12 +31,12 @@
 		}
 		
 		#bg2 {
-			background-image: url('{% static 'pics/desktop/bg3.jpg' %}');
+			background-image: url('{% static 'pics/desktop/bg2.jpg' %}');
 			background-size: 100% 100%;
 		}
 
 		#bg3 {
-			background-image: url('{% static 'pics/desktop/baner4.jpg' %}');
+			background-image: url('{% static 'pics/desktop/desktop-404.jpg' %}');
 			background-size: 100% 100%;
 		}
 
@@ -55,18 +55,21 @@
 		}
 
 		#bg2 {
-			background-image: url('{% static 'pics/mobile/bg3.jpg' %}');
+			background-image: url('{% static 'pics/mobile/new-2-mobile.jpg' %}');
 			background-size: 100% 100%;
 		}
 		
 		#bg3 {
-			background-image: url('{% static 'pics/mobile/baner-mobile1.jpg' %}');
+			background-image: url('{% static 'pics/mobile/final-moblile-404.jpg' %}');
 			background-size: 100% 100%;
 		}
 		.col-md-3 a{
 			margin-right: 0px;
 			max-height: 5px;
 		}
+		.responsive-box {
+        max-width: 93% !important;
+    }
 	}
 </style>
 {% endblock %}
@@ -88,12 +91,13 @@
 	<nav>
 		<ul class="menu-list">
 			<li class="active"><a href="{% url 'website:index' %}">صفحه نخست</a></li>
-			<li><a href="{% url 'website:register' %}">ثبت نام</a></li>
-			<li><a href="{% url 'blog:index' %}">بلاگ</a></li>
-			<li><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
-			<li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
-			<li><a href="{% url 'website:contact' %}">تماس با ما</a></li>
-			<!-- <li><a href="#">{{view_count}}</a></li> -->
+            <li><a href="{% url 'website:register' %}">ثبت نام</a></li>
+            <li><a href="{% url 'website:sponser' %}">حامیان مسابقه</a></li>
+            <li><a href="{% url 'blog:index' %}">بلاگ</a></li>
+            <li><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
+            <li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
+            <li><a href="{% url 'website:contact' %}">تماس با ما</a></li>
+			 <!--<li><a href="#">{{view_count}}</a></li> -->
 		</ul>
 	</nav>
 
@@ -166,9 +170,11 @@
 							<div class="icon">
 								<img src="{% static 'pics/logo/signup.png' %}" alt=""
 									style="height: 70px; width: 70px; margin-bottom: 5px;">
+								<!--<img src="{% static 'pics/logo/starting-point.png' %}" alt=""-->
+								<!--	style="height: 70px; width: 70px; margin-bottom: 5px;">-->   
 							</div>
-							<h2>ثبت نام</h2>
-							<p>میخوام تو مسابقه شرکت کنم
+							<h2>شرکت در مسابقه</h2>
+							<p>رقابت رو شروع کن
 							</p>
 						</div>
 					</div>
@@ -205,7 +211,7 @@
 			    text-align: center;">
 				<div class="col-md-7">
 					<p style="text-align: justify;">
-						انجمن علمی علوم کامپیوتر دانشگاه بجنورد با افتخار اعلام می‌کند که برای اولین بار مسابقه
+						انجمن علمی علوم کامپیوتر دانشگاه بجنورد با افتخار اعلام می‌کند که برای سومین بار مسابقه
 						الگوریتم برنامه نویسی استان را برگزار می‌کند. این مسابقه، به منظور تقویت و توسعه مهارت‌های
 						الگوریتمی و
 						کامپیوتری دانشجویان علاقه‌مند به حوزه برنامه نویسی برگزار می‌شود. شرکت در این مسابقه برای عموم
@@ -213,10 +219,34 @@
 					</p>
 				</div>
 			</div>
+			</br>
+			</br>
+			<div class="section-title" style="text-align: center;">
+				<h2><span>جوایز</span> مسابقه</h2>
+			</div>
+			<div  style="display: flex;
+			  justify-content: center;
+			   align-items: center;
+			    text-align: center;">
+				<div class="col-md-7">
+					<p style="text-align: justify;">
+						برای تیم‌های برتر این رقابت نفس‌گیر، جوایزی هیجان‌انگیز و ارزشمند آماده شده است:
+                       </p>
+                       <p style="text-align: center;"> 
+                        </br>
+                         تیم اول: ۵ میلیون تومان
+                        </br>
+                        تیم دوم: ۳ میلیون تومان
+                        </br>
+                        تیم سوم: ۲ میلیون تومان
+					
+					</p>
+				</div>
+			</div>
 			
 			<!-- popup video -->
 			<div class="section-title" style="text-align: center; margin-top: 150px;">
-				<h2>با حمایت شرکت <span>پیوند رایانه</span> </h2>
+				<h2><span>حامیان</span> مسابقه</h2>
 			</div>
 			<div style="
 			padding-bottom: 50px ;
@@ -224,47 +254,92 @@
 			  justify-content: center;
 			   align-items: center;
 			text-align: center;">
-				<div class="col-md-7">
-					<p style="text-align: justify;">
-						پیوند رایانه با ارائه خدمات و محصولات برتر در زمینه فناوری اطلاعات، به عنوان یکی از پیشگامان در صنعت، نشان داده است که به پیشرفت و توسعه دانش و فهم عمیق از علوم کامپیوتر اهمیت می‌دهد.
+			<!--	<div class="col-md-7">-->
+			<!--		<p style="text-align: justify;">-->
+			<!--		"آینده‌تان را با مهارت‌های امروز بسازید!" آموزشگاه خیام، جایی برای یادگیری حرفه‌ای در دنیای طراحی وب و برنامه‌نویسیه! در خیام، دوره‌های متنوعی رو از پایه تا پیشرفته داریم، از طراحی سایت با HTML، CSS، PHP و JavaScript گرفته تا برنامه‌نویسی با پایتون، هوش مصنوعی و فریم‌ورک‌های پرطرفداری مثل Laravel و React. تمام کلاس‌ها حضوری و کاملاً پروژه‌محور برگزار می‌شن، تا شما بتونید مهارت‌هاتون رو به‌صورت عملی و کاربردی یاد بگیرید. اگر دنبال یه یادگیری صمیمانه و حرفه‌ای هستید، خیام یه انتخاب عالیه!-->
+			<!--		</p>-->
 
-حمایت پیوند رایانه به عنوان اسپانسر اصلی این مسابقات، یک فرصت بی‌نظیر برای دانشجویان خراسان شمالی به منظور بهبود مهارت‌های الگوریتمی و برنامه‌نویسی فراهم می‌کند. این رویداد، زمینه‌ای مناسب برای ارتقاء توانمندی‌های دانشجویان در حوزه علوم کامپیوتر و فناوری اطلاعات است و به آنان فرصتی فراهم می‌آورد تا با چالش‌ها و مسائل مختلف مواجه شده و مهارت‌های خود را به چالش بکشند.
-					</p>
-
-				</div>
+			<!--	</div>-->
 			</div>
-			<video controls style="margin-bottom: 40px; max-height: 50%; max-width: 75%; 
+			<!--<video controls style="margin-bottom: 40px; max-height: 50%; max-width: 75%; -->
+   <!-- 		display: block;-->
+   <!-- 		margin-left: auto;-->
+   <!-- 		margin-right: auto;-->
+   <!-- 		object-fit: contain;">-->
+			<!--	<source src="{% static 'videos/file-name.mp4' %}" type="video/mp4">-->
+			<!--</video>-->
+			<img src="{% static 'pics/sponser/sponser-minimized-new.jpg' %}" class="responsive-box" alt="" style="margin-bottom: 40px; max-height: 50%; max-width: 65%; 
     		display: block;
     		margin-left: auto;
     		margin-right: auto;
-    		object-fit: contain;">
-				<source src="{% static 'videos/ProShow-Slideshow-1.mp4' %}" type="video/mp4">
-			</video>
-			<div  style="display: flex;
-			  justify-content: center;
-			   align-items: center;
-			    text-align: center;">
-				<div class="col-md-3">
-					<p style="text-align: justify;">
-						
-						<a href="https://www.instagram.com/peyvand.rayaneh/" target="blank" style="margin-left: 10px; background-color:#00000000;">
-							<img align="center" src="{% static 'pics/icons/instagram.png' %}" alt="instagram" height="30" width="30" /></a>
-						<a href="https://www.instagram.com/peyvand.rayaneh/" target="blank" style="background-color:#00000000; color: #fff;">peyvand.rayaneh</a>
-					</p>
-				</div>
-				<div class="col-md-3">
-					<p style="text-align: justify;">
-						
-						<a href="https://peyvandrayaneh.ir" target="blank" style="margin-left: 10px; background-color:#00000000;">
-							<img align="center" src="{% static 'pics/icons/site.png' %}" alt="website" height="30" width="30" /></a>
-						<a href="https://peyvandrayaneh.ir" target="blank" style="background-color:#00000000; color: #fff;">www.peyvandrayaneh.ir</a>
-					</p>
-				</div>
-				
-			</div>
-			<div class="text-center mt60" style="margin-top: 10px;">
-				<a href="{% url 'blog:detail' pk=1 %}" class="site-btn">درباره پیوند رایانه</a>
-			</div>
+    		object-fit: contain;
+    		">
+    		
+			<div class="responsive-box" style="
+                margin-bottom: 40px; 
+                max-height: 50%; 
+                max-width: 65%; 
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+                object-fit: contain;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            ">
+                <div style="width: 100%;">
+                    <p style="text-align: right;">
+                        <a href="https://t.me/informatic_bonjurd" target="blank" style="margin-left: 10px; background-color:#00000000;">
+                            <img align="center" src="{% static 'pics/sponser/informatic.jpg' %}" alt="website" height="30" width="30" />
+                        </a>
+                        <a href="https://t.me/informatic_bonjurd" dir="ltr" target="blank" style="background-color:#00000000; color: #fff;">
+                            اینستاگرام فروشگاه انفورماتیک بجنورد
+                        </a>
+                    </p>
+                </div>
+                   
+                <div style="width: 100%;">
+                    <p style="text-align: right;">
+                        <a href="https://t.me/nkhbmn" target="blank" style="margin-left: 10px; background-color:#00000000;">
+                            <img align="center" src="{% static 'pics/sponser/boniad_melli_nokhbegan.jpg' %}" alt="instagram" height="30" width="30" />
+                        </a>
+                        <a href="https://t.me/nkhbmn" dir="ltr" target="blank" style="background-color:#00000000; color: #fff;">
+                            کانال بنیاد نخبگان خراسان شمالی
+                        </a>
+                    </p>
+                </div>
+            
+                <div style="width: 100%;">
+                    <p style="text-align: right;">
+                        <a href="https://t.me/nkh_park" target="blank" style="margin-left: 10px; background-color:#00000000;">
+                            <img align="center" src="{% static 'pics/sponser/park_elm_o_fanavari.jpg' %}" alt="website" height="30" width="30" />
+                        </a>
+                        <a href="https://t.me/nkh_park" dir="ltr" target="blank" style="background-color:#00000000; color: #fff;">
+                            کانال پارک علم و فناوری خراسان شمالی
+                        </a>
+                    </p>
+                </div>
+            
+                <div style="width: 100%;">
+                    <p style="text-align: right;">
+                        <a href="https://t.me/khayyam01bojnurd" target="blank" style="margin-left: 10px; background-color:#00000000;">
+                            <img align="center" src="{% static 'pics/sponser/khayyam.jpg' %}" alt="instagram" height="30" width="30" />
+                        </a>
+                        <a href="https://t.me/khayyam01bojnurd" dir="ltr" target="blank" style="background-color:#00000000; color: #fff;">
+                            کانال آموزشگاه خیام بجنورد
+                        </a>
+                    </p>
+                </div>
+            
+                
+            </div>
+
+
+
+			<!--<div class="text-center mt60" style="margin-top: 10px;">-->
+			<!--	<a href="{% url 'blog:detail' pk=1 %}" class="site-btn">درباره پیوند رایانه</a>-->
+			<!--</div>-->
 		</div>
 	</div>
 </div>
@@ -285,11 +360,14 @@
 						<img src="{% static 'pics/logo/date.png' %}" alt=""
 							style="height: 40px; width: 40px; margin-bottom: 5px;">
 					</div>
-					<div class="service-text">
+					
+                    <div class="service-text">
 						<h2>تاریخ برگزاری</h2>
-						<p>پنجشنبه، 9ام آذرماه
+						<p>پنجشنبه، 20 آذر
 						</p>
 					</div>
+
+
 				</div>
 			</div>
 			<!-- time -->
@@ -301,7 +379,7 @@
 					</div>
 					<div class="service-text">
 						<h2>ساعت برگزاری</h2>
-						<p>8 صبح تا هر وقت تموم کردین
+						<p>8 صبح تا 1:30 عصر
 						</p>
 					</div>
 				</div>
@@ -336,91 +414,145 @@
 		<div class="row">
 			<div class="col-md-8 col-md-offset-2">
 				<div class="section-title">
-					<h2>وارد <span>انجمن علمی علوم کامپیوتر</span> شوید و تیم ما را بشناسید</h2>
+					<h2><span>تیم برگزاری</span> مسابقات را بشناسید</h2>
 				</div>
 				<div class="owl-carousel" id="testimonial-slide">
-					<!-- single testimonial somayeh atayi-->
-					<div class="testimonial" style="direction: rtl;  display: flex;
-					flex-direction: column; align-items: center; text-align: center;">
-						<img src="{% static 'pics/team/somayeh-atayi.jpg' %}" alt="">
-						<div class="client-info" style="margin-top: 10px;">
-							<div class="client-name">
-								<h2>سمیه عطایی</h2>
-								<p>مسئول کمیته کارگاه ها</p>
-							</div>
-						</div>
-					</div>
-					<!-- single testimonial marziyeh peighambari-->
-					<div class="testimonial" style="direction: rtl;  display: flex;
-					flex-direction: column; align-items: center; text-align: center;">
-						<img src="{% static 'pics/team/marziyeh-peighambari.jpg' %}" alt="">
-						<div class="client-info" style="margin-top: 10px;">
-							<div class="client-name">
-								<h2>مرضیه پیغمبری</h2>
-								<p>مسئول کمیته همایش ها و کنفرانس ها</p>
-							</div>
-						</div>
-					</div>
-					<!-- single testimonial mobina khajavi-->
-					<div class="testimonial" style="direction: rtl;  display: flex;
-					flex-direction: column; align-items: center; text-align: center;">
-						<img src="{% static 'pics/team/mobina-khajavi.jpg' %}" alt="">
-						<div class="client-info" style="margin-top: 10px;">
-							<div class="client-name">
-								<h2>مبینا خواجوی</h2>
-								<p>مسئول کمیته مسابقات</p>
-							</div>
-						</div>
-					</div>
-					<!-- single testimonial hamed asiaban-->
-					<div class="testimonial" style="direction: rtl;  display: flex;
-					flex-direction: column; align-items: center; text-align: center;">
-						<img src="{% static 'pics/team/hamed-asiaban.jpg' %}" alt="">
-						<div class="client-info" style="margin-top: 10px;">
-							<div class="client-name">
-								<h2>حامد آسیابان</h2>
-								<p>مسئول کمیته کارآفرینی</p>
-							</div>
-						</div>
-					</div>
-					<!-- single testimonial masoud kaveh-->
-					<div class="testimonial" style="direction: rtl;  display: flex;
-					flex-direction: column; align-items: center; text-align: center;">
-
-						<img src="{% static 'pics/team/masoud1.jpg' %}" alt="">
-						<div class="client-info" style="margin-top: 10px;">
-							<div class="client-name">
-								<h2>امیر مسعود کاوه</h2>
-								<p>نایب دبیر</p>
-							</div>
-						</div>
-					</div>
-					<!-- single testimonial ali lakzaei-->
-					<div class="testimonial" style="direction: rtl;  display: flex;
-					flex-direction: column; align-items: center; text-align: center;">
-
-						<img src="{% static 'pics/team/ali.jpg' %}" alt="">
-						<div class="client-info" style="margin-top: 10px;">
-							<div class="client-name" style="text-align: center;"">
-								<h2>علی لک زائی</h2>
-								<p>دبیر انجمن</p>
-							</div>
-						</div>
-					</div>
+					
 					<!-- single testimonial mmd javad zare-->
 					<div class=" testimonial" style="direction: rtl;  display: flex;
 					flex-direction: column; align-items: center; text-align: center;">
 
-								<img src="{% static 'pics/team/mmdjavad.jpg' %}" alt="">
+								<img src="{% static 'pics/team/mjavadzare.jpg' %}" alt="">
 								<div class="client-info" style="margin-top: 10px;">
 									<div class="client-name">
 										<h2>محمدجواد زارع</h2>
-										<p>مسئول کمیته تولید محتوا و فضای مجازی</p>
+										<p>هم‌بنیانگذار مسابقات</p>
 									</div>
 								</div>
 							</div>
+					
+					<!-- single testimonial masoud kaveh-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center; ">
+                        
+                        <img src="{% static 'pics/team/masoud.jpg' %}" alt="" >
+                        
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+								<h2>امیر مسعود کاوه</h2>
+								<p>هم‌بنیانگذار مسابقات</p>
+							</div>
 						</div>
 					</div>
+					
+					<!-- single testimonial ali lakzaei-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+						<img src="{% static 'pics/team/ali.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name" style="text-align: center;"">
+								<h2>علی لک زائی</h2>
+								<p>هم‌بنیانگذار مسابقات</p>
+							</div>
+						</div>
+					</div>
+					<!-- single testimonial iliya zarei-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+
+						<img src="{% static 'pics/team/iliya_zarei.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+								<h2>ایلیا زارعی</h2>
+                                <P>سرپرست کمیته روابط عمومی</p>
+							</div>
+						</div>
+					</div>
+					
+					<!-- single testimonial fatemeh shareii-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+
+						<img src="{% static 'pics/team/fatemeh_shareii.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+								<h2>فاطمه شارعی</h2>
+                                <P>سرپرست کمیته کارگاه ها</p>
+							</div>
+						</div>
+					</div>
+					
+					<!-- single testimonial mahsa rezazadeh-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+
+						<img src="{% static 'pics/team/mahsa.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+								<h2>مهسا رضازاده</h2>
+                                <P>سرپرست کمیته مسابقات</p>
+							</div>
+						</div>
+					</div>
+					
+					
+					<!-- single testimonial reyhaneh shahamati-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+
+						<img src="{% static 'pics/team/reyhaneh.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+								<h2>ریحانه شهامتی</h2>
+                                <P>سرپرست کمیته تدارکات</p>
+							</div>
+						</div>
+					</div>
+					
+					
+					<!-- single testimonial zahra barzegaran-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+
+						<img src="{% static 'pics/team/zahra.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+							<h2>زهرا برزگران</h2>
+                            <P>سرپرست کمیته نشریه ها</p>
+							</div>
+						</div>
+					</div>
+					
+					
+					<!-- single testimonial venus baratian-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+
+						<img src="{% static 'pics/team/venus.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+							<h2>ونوس براتیان</h2>
+                            <P>نائب دبیر</p>
+							</div>
+						</div>
+					</div>
+					
+					<!-- single testimonial ensiye sanjari-->
+					<div class="testimonial" style="direction: rtl;  display: flex;
+					flex-direction: column; align-items: center; text-align: center;">
+
+						<img src="{% static 'pics/team/ensiye.jpg' %}" alt="">
+						<div class="client-info" style="margin-top: 10px;">
+							<div class="client-name">
+								<h2>انسیه سنجری</h2>
+                                <P>دبیر انجمن</p>
+							</div>
+						</div>
+					</div>
+					
+					</div>
+					</div>
+					
 				</div>
 			</div>
 		</div>
@@ -438,7 +570,7 @@
 		<!-- <extra js>-->
 		{% block extra_js %}
 		<script>
-			const text = "اولین دوره مسابقات الگوریتم برنامه نویسی دانشگاه بجنورد";
+			const text = "سومین دوره مسابقات الگوریتم برنامه نویسی دانشگاه بجنورد";
 			const typingElement = document.getElementById('typing-text');
 			let index = 0;
 

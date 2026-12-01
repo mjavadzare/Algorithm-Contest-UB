@@ -13,7 +13,7 @@
 	<link rel="stylesheet" type="text/css" href="{% static 'maintenance/css/util.css' %}">
 	<link rel="stylesheet" type="text/css" href="{% static 'maintenance/css/style.css' %}">
 	<!-- Favicon -->
-	<link href="{% static 'pics/favicon.ico' %}" rel="shortcut icon" />
+	<link href="{% static 'pics/icon.png' %}" rel="shortcut icon"/>
 	<!-- Stylesheets -->
 	<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
 	<link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
@@ -34,6 +34,7 @@
 			<ul class="menu-list" dir="rtl">
 				<li><a href="{% url 'website:index' %}">صفحه نخست</a></li>
 				<li><a href="{% url 'website:register' %}">ثبت نام</a></li>
+				<li><a href="{% url 'website:sponser' %}">حامیان مسابقه</a></li>
 				<li><a href="{% url 'blog:index' %}">بلاگ</a></li>
 				<li class="active"><a href="{% url 'website:countdown' %}">زمان برگزاری</a></li>
 				<li><a href="{% url 'website:terms' %}">شرایط و قوانین</a></li>
@@ -62,7 +63,7 @@
 			<a href="https://t.me/ub_csc" class="size3 flex-c-m how-social trans-04 m-r-3 m-l-3 m-b-5">
 				<i class="fa fa-telegram"></i>
 			</a>
-			<a href="https://github.com/mohamadjavadzare" class="size3 flex-c-m how-social trans-04 m-r-3 m-l-3 m-b-5">
+			<a href="https://github.com/mjavadzare" class="size3 flex-c-m how-social trans-04 m-r-3 m-l-3 m-b-5">
 				<i class="fa fa-github"></i>
 			</a>
 			<a href="https://www.instagram.com/csc.ub" class="size3 flex-c-m how-social trans-04 m-r-3 m-l-3 m-b-5">
@@ -71,8 +72,8 @@
 		</div>
 		<div class="flex-w flex-c-m p-b-35">
 			<h5 class="l1-txt1 txt-center p-t-30 p-b-100" style="font-size: medium; color: #e0f6ff; line-height: 1.5;">
-				2023 &copy; All rights reserved. Computer Science Association of Bojnord University </br> Developed by
-				<a href="https://github.com/mohamadjavadzare" target="_blank">Mohamad Javad Zare</a>
+				2023-2025 &copy; All rights reserved. Computer Science Association of Bojnord University </br> Developed by
+				<a href="https://github.com/mjavadzare" target="_blank">Mohammad Javad Zare</a>
 			</h5>
 
 		</div>
@@ -89,11 +90,11 @@
 		$('.cd100').countdown100({
 			/*Set Endtime here*/
 			/*Endtime must be > current time*/
-			endtimeYear: 2023,
-			endtimeMonth: 11,
-			endtimeDate: 30,
-			endtimeHours: 9,
-			endtimeMinutes: 0,
+			endtimeYear: 2025,
+			endtimeMonth: 12,
+			endtimeDate: 11,
+			endtimeHours: 8,
+			endtimeMinutes: 30,
 			endtimeSeconds: 0,
 			timeZone: console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)
 			// ex:  timeZone: "America/New_York" Asia/Tehran|Iran
